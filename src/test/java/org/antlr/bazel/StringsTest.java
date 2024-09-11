@@ -1,10 +1,9 @@
 package org.antlr.bazel;
 
+import org.antlr.bazel.Strings;
+
 import static org.antlr.bazel.Strings.stripFileExtension;
 import static org.junit.Assert.assertEquals;
-
-import org.antlr.bazel.Strings;
-import org.junit.Test;
 
 
 /**
@@ -16,19 +15,19 @@ public class StringsTest
 {
     @Test
     public void constructor() throws Exception
-            {
-                UtilityClassTestSupport.test(Strings.class);
-            }
+    {
+        UtilityClassTestSupport.test(Strings.class);
+    }
 
 
     @Test
     public void stripExtension()
-            {
-                assertEquals("", stripFileExtension(""));
-                assertEquals("filename", stripFileExtension("filename"));
-                assertEquals(".filename", stripFileExtension(".filename"));
-                assertEquals(".filename", stripFileExtension(".filename.txt"));
-                assertEquals("filename", stripFileExtension("filename.txt"));
-                assertEquals("file.name", stripFileExtension("file.name.txt"));
-            }
+    {
+        assertEquals("", stripFileExtension(""));
+        assertEquals("filename", stripFileExtension("filename"));
+        assertEquals(".filename", stripFileExtension(".filename"));
+        assertEquals(".filename", stripFileExtension(".filename.txt"));
+        assertEquals("filename", stripFileExtension("filename.txt"));
+        assertEquals("file.name", stripFileExtension("file.name.txt"));
+    }
 }
